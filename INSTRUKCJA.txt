@@ -1,0 +1,24 @@
+CAPITAL PRO — pakiet instalacyjny PWA
+
+CO TO JEST
+To instalowalna aplikacja internetowa (PWA). Po opublikowaniu pod adresem HTTPS można ją dodać do ekranu głównego telefonu lub zainstalować na komputerze. Otwiera się w trybie standalone, bez zwykłego interfejsu karty przeglądarki.
+
+WAŻNE
+Sam plik ZIP nie instaluje aplikacji bezpośrednio. PWA wymaga hostingu HTTPS. Ten pakiet trzeba umieścić na hostingu jako pliki strony.
+
+INSTALACJA
+Android / Chrome:
+1. Otwórz opublikowany adres HTTPS w Chrome.
+2. Wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.
+3. Uruchamiaj CAPITAL PRO z własnej ikony.
+
+iPhone / Safari:
+1. Otwórz opublikowany adres HTTPS w Safari.
+2. Wybierz Udostępnij → Dodaj do ekranu początkowego.
+3. Uruchamiaj aplikację z ikony.
+
+Komputer:
+Chrome/Edge mogą pokazać ikonę instalacji w pasku adresu lub opcję „Zainstaluj CAPITAL PRO”.
+
+OGRANICZENIE DANYCH
+Obecna aplikacja zapisuje transakcje lokalnie w pamięci przeglądarki. Dane nie synchronizują się między urządzeniami. Przed codziennym użyciem wykonuj eksport kopii zapasowej. Do synchronizacji potrzebny jest backend, konto użytkownika i baza danych.

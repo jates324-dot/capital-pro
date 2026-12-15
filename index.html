@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111c2b">
+<meta name="description" content="CAPITAL PRO — prywatne zarządzanie finansami i oszczędnościami.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>CAPITAL PRO — Finanse osobiste</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2b;--panel2:#172438;--line:#26364b;--text:#edf2f8;--muted:#9aabc0;--gold:#d8b66c;--green:#65c99a;--red:#e58d8d;--blue:#8eb8e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#142238,#0e1726);border-bottom:1px solid var(--line);padding:22px max(18px,calc((100% - 1100px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:#293b51;color:var(--gold);display:grid;place-items:center;font-size:23px}
+h1{font-size:20px;letter-spacing:1.5px;margin:0;color:#f2e7ce}header small{color:var(--muted);letter-spacing:2px;font-size:10px}
+main{max-width:1100px;margin:24px auto;padding:0 16px 50px}.hero{background:linear-gradient(120deg,#172940,#111c2b);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:18px}
+.eyebrow,.muted{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:1.5px}.balance{font-size:clamp(30px,6vw,42px);font-weight:750;margin:5px 0 18px;letter-spacing:-1px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:20px;display:block;margin-top:5px}
+.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer;font:inherit}.tab.active,button.primary{background:var(--gold);color:#182131;border-color:var(--gold);font-weight:700}
+button.secondary{background:transparent}button.danger{color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.stack{display:grid;gap:14px}.card h2{font-size:17px;margin:0 0 14px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row+.row{margin-top:12px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select,textarea{width:100%;background:#0d1726;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}input:focus,select:focus{outline:2px solid #8eb8e855;border-color:var(--blue)}
+form .twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.segment{display:flex;gap:6px;flex-wrap:wrap}.segment button{flex:1}.segment button.active{border-color:var(--gold);color:var(--gold)}
+.tx{padding:12px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.tx strong{display:block}.tx small{color:var(--muted)}
+.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:20px}
+.progress{height:9px;background:#26364b;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green)}
+.empty{padding:25px;text-align:center;color:var(--muted);background:#0d1726;border-radius:12px}
+.hidden{display:none!important}.barline{height:10px;border-radius:20px;background:#26364b;overflow:hidden;margin:7px 0 13px}.barline i{display:block;height:100%;background:var(--blue)}
+footer{color:var(--muted);font-size:12px;margin:18px 2px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}header{padding:15px 18px}main{margin:16px auto}.hero{padding:19px}.stat strong{font-size:18px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">₿</div><div><h1>CAPITAL PRO</h1><small>PERSONAL WEALTH MANAGER</small></div></div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">TWÓJ KAPITAŁ • TWOJA KONTROLA</div><div class="balance" id="netWorth">0,00 zł</div>
+<div class="muted" style="font-size:12px">Bilans zapisanych operacji od początku prowadzenia ewidencji</div>
+</section>
+<section class="stats">
+<div class="stat"><span>Przychody w miesiącu</span><strong class="green" id="income">0 zł</strong></div>
+<div class="stat"><span>Wydatki w miesiącu</span><strong class="red" id="expenses">0 zł</strong></div>
+<div class="stat"><span>Zakupy inwestycyjne</span><strong class="gold" id="investments">0 zł</strong></div>
+<div class="stat"><span>Bilans miesiąca</span><strong id="monthlyBalance">0 zł</strong></div>
+</section>
+<nav>
+<button class="tab active" data-tab="dashboard">Przegląd</button><button class="tab" data-tab="add">Dodaj operację</button><button class="tab" data-tab="history">Historia</button><button class="tab" data-tab="reports">Raporty</button><button class="tab" data-tab="backup">Dane i kopia</button>
+</nav>
+<section id="dashboard" class="view">
+<div class="grid">
+<div class="stack">
+<div class="card"><div class="row"><h2>Podsumowanie miesiąca</h2><input id="dashMonth" type="month" style="max-width:155px"></div>
+<div class="row"><span class="muted">Przychody</span><b class="green" id="dIncome">0 zł</b></div><div class="row"><span class="muted">Wydatki</span><b class="red" id="dExpense">0 zł</b></div><div class="row"><span class="muted">Inwestycje — wpłaty</span><b class="gold" id="dInvest">0 zł</b></div><div class="row"><span class="muted">Nadwyżka (przychody − wydatki)</span><b id="dBalance">0 zł</b></div>
+</div>
+<div class="card"><h2>Ostatnie operacje</h2><div id="recent" class="empty">Nie ma jeszcze wpisów. Dodaj pierwszą operację.</div></div>
+</div>
+<div class="stack">
+<div class="card"><h2>Wydatki według kategorii</h2><div id="categorySummary" class="empty">Podsumowanie pojawi się po dodaniu wydatków.</div></div>
+<div class="card"><h2>Szybkie dodawanie</h2><p class="muted" style="font-size:13px">Dodaj codzienny zakup lub rachunek w kilka sekund.</p><button class="primary" onclick="showTab('add')">＋ Dodaj transakcję</button></div>
+</div></div></section>
+<section id="add" class="view hidden">
+<div class="grid">
+<div class="card"><h2>Nowa operacja</h2>
+<div class="segment" id="kindButtons"><button class="active" data-kind="expense">Wydatek</button><button data-kind="income">Przychód</button><button data-kind="investment">Inwestycja</button><button data-kind="transfer">Przelew własny</button></div>
+<form id="txForm">
+<label for="amount">Kwota (PLN)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="np. 4,50" required>
+<label for="description">Opis</label><input id="description" placeholder="np. Woda w sklepie, rachunek za prąd..." required>
+<label for="category">Kategoria</label><select id="category"></select>
+<div class="twocol"><div><label for="account">Konto / źródło</label><select id="account"><option>Konto bankowe</option><option>Gotówka</option><option>Konto oszczędnościowe</option><option>Giełda kryptowalut</option><option>Portfel inwestycyjny</option><option>Inne</option></select></div><div><label for="date">Data</label><input id="date" type="date" required></div></div>
+<div id="detailFields" class="hidden"><label for="note">Notatka (opcjonalnie)</label><textarea id="note" rows="2" placeholder="Dodatkowe informacje"></textarea></div>
+<div class="actions"><button type="submit" class="primary">Zapisz operację</button><button type="button" class="secondary" id="toggleDetails">Pokaż szczegóły</button></div>
+</form><p class="muted" style="font-size:12px">Przelew własny jest ewidencjonowany osobno i nie zwiększa wydatków ani przychodów.</p></div>
+<div class="card"><h2>Jak klasyfikować?</h2><p class="muted">• Woda ze sklepu → Wydatek / Jedzenie i zakupy</p><p class="muted">• Rachunek za prąd → Wydatek / Dom i rachunki</p><p class="muted">• Zakup BTC → Inwestycja / Bitcoin</p><p class="muted">• Pensja → Przychód / Wynagrodzenie</p><p class="muted">• Przelew między własnymi kontami → Przelew własny</p></div>
+</div></section>
+<section id="history" class="view hidden"><div class="card"><div class="row"><h2>Historia operacji</h2><input id="historyMonth" type="month" style="max-width:155px"></div><div class="twocol"><div><label>Szukaj</label><input id="search" placeholder="Opis, kategoria, konto"></div><div><label>Rodzaj</label><select id="filter"><option value="all">Wszystkie operacje</option><option value="expense">Wydatki</option><option value="income">Przychody</option><option value="investment">Inwestycje</option><option value="transfer">Przelewy własne</option></select></div></div><div id="historyList" style="margin-top:14px"></div></div></section>
+<section id="reports" class="view hidden"><div class="card"><div class="row"><h2>Raporty miesięczne i roczne</h2><input id="reportYear" type="number" min="2000" max="2200" style="max-width:110px"></div><div id="yearSummary"></div></div></section>
+<section id="backup" class="view hidden"><div class="grid"><div class="card"><h2>Twoje dane</h2><p class="muted">Wpisy są automatycznie zapisywane w pamięci tej przeglądarki na tym urządzeniu.</p><div class="actions"><button class="primary" id="exportJson">Pobierz kopię danych</button><button id="exportCsv">Eksportuj CSV</button></div><label for="importFile">Przywróć kopię JSON</label><input type="file" id="importFile" accept=".json,application/json"><p class="muted" style="font-size:12px">Regularnie pobieraj kopię bezpieczeństwa. Dane lokalne nie synchronizują się automatycznie między urządzeniami.</p></div><div class="card"><h2>Bezpieczeństwo</h2><p class="muted">Nie wpisuj haseł, numerów kart ani danych logowania do banku. Ta wersja nie łączy się z bankiem i nie wysyła danych na serwer.</p><button class="danger" id="clearData">Usuń wszystkie dane</button></div></div></section>
+<footer>CAPITAL PRO • Wersja lokalna MVP • Dane finansowe pozostają w tej przeglądarce. To narzędzie ewidencyjne, nie system bankowy.</footer>
+</main>
+<script>
+const KEY='capital-pro-v1';
+const categories={
+ expense:['Jedzenie i zakupy','Dom i rachunki','Transport','Zdrowie','Ubrania i zakupy','Rozrywka','Edukacja','Subskrypcje','Podróże','Dzieci i rodzina','Zwierzęta','Ubezpieczenia','Podatki i opłaty','Inne'],
+ income:['Wynagrodzenie','Dodatkowy dochód','Premia','Sprzedaż','Zwrot pieniędzy','Odsetki','Inne'],
+ investment:['Bitcoin','Ethereum','Inne kryptowaluty','Akcje','ETF','Obligacje','Metale szlachetne','Inne inwestycje'],
+ transfer:['Przelew własny']
+};
+let data=[];let kind='expense';
+const $=id=>document.getElementById(id);
+const today=new Date().toISOString().slice(0,10), currentMonth=today.slice(0,7);
+$('date').value=today;$('dashMonth').value=currentMonth;$('historyMonth').value=currentMonth;$('reportYear').value=today.slice(0,4);
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');data=Array.isArray(x)?x:[]}catch{data=[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function money(n){return Number(n||0).toLocaleString('pl-PL',{style:'currency',currency:'PLN'})}
+function sum(list,k){return list.filter(x=>x.kind===k).reduce((a,x)=>a+x.amount,0)}
+function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='add')$('amount').focus();render()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function setKind(k){kind=k;document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===k));$('category').innerHTML=categories[k].map(c=>`<option>${c}</option>`).join('');}
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>setKind(b.dataset.kind)));
+$('toggleDetails').onclick=()=>{$('detailFields').classList.toggle('hidden');$('toggleDetails').textContent=$('detailFields').classList.contains('hidden')?'Pokaż szczegóły':'Ukryj szczegóły'};
+$('txForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0)return;data.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),amount:Math.round(amount*100)/100,description:$('description').value.trim(),kind,category:$('category').value,account:$('account').value,date:$('date').value,note:$('note').value.trim(),createdAt:new Date().toISOString()});save();$('txForm').reset();$('date').value=today;$('detailFields').classList.add('hidden');$('toggleDetails').textContent='Pokaż szczegóły';showTab('dashboard')});
+function row(x){let sign=x.kind==='income'?'+':x.kind==='expense'?'−':'';let cls=x.kind==='income'?'green':x.kind==='expense'?'red':'gold';return `<div class="tx"><div class="row"><div><strong>${esc(x.description)}</strong><small>${esc(x.category)} · ${esc(x.account)} · ${x.date}</small>${x.note?`<small>${esc(x.note)}</small>`:''}</div><b class="${cls}">${sign}${money(x.amount)}</b></div><div class="row" style="margin-top:6px"><span class="pill">${({expense:'Wydatek',income:'Przychód',investment:'Inwestycja',transfer:'Przelew własny'})[x.kind]}</span><button class="secondary danger" onclick="removeTx('${x.id}')">Usuń</button></div></div>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function removeTx(id){if(confirm('Usunąć tę operację?')){data=data.filter(x=>x.id!==id);save()}}
+function render(){
+ const m=$('dashMonth').value||currentMonth, list=data.filter(x=>x.date.slice(0,7)===m), inc=sum(list,'income'),exp=sum(list,'expense'),inv=sum(list,'investment');
+ $('netWorth').textContent=money(data.reduce((a,x)=>a+(x.kind==='income'?x.amount:x.kind==='expense'?-x.amount:0),0));
+ $('income').textContent=money(inc);$('expenses').textContent=money(exp);$('investments').textContent=money(inv);$('monthlyBalance').textContent=money(inc-exp);
+ $('dIncome').textContent=money(inc);$('dExpense').textContent=money(exp);$('dInvest').textContent=money(inv);$('dBalance').textContent=money(inc-exp);
+ $('recent').innerHTML=list.length?list.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(row).join(''):'<div class="empty">Nie ma jeszcze wpisów w tym miesiącu.</div>';
+ const cats={};list.filter(x=>x.kind==='expense').forEach(x=>cats[x.category]=(cats[x.category]||0)+x.amount);
+ const pairs=Object.entries(cats).sort((a,b)=>b[1]-a[1]);$('categorySummary').innerHTML=pairs.length?pairs.map(([n,v])=>`<div class="row"><span>${esc(n)}</span><b>${money(v)}</b></div><div class="barline"><i style="width:${exp?Math.min(100,v/exp*100):0}%"></i></div>`).join(''):'Brak wydatków do podsumowania.';
+ const hm=$('historyMonth').value||currentMonth, q=$('search').value.toLowerCase(), f=$('filter').value;
+ const hist=data.filter(x=>x.date.slice(0,7)===hm&&(f==='all'||x.kind===f)&&`${x.description} ${x.category} ${x.account}`.toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('historyList').innerHTML=hist.length?hist.map(row).join(''):'<div class="empty">Brak operacji spełniających kryteria.</div>';
+ const year=String($('reportYear').value||today.slice(0,4)), yl=data.filter(x=>x.date.slice(0,4)===year);
+ let rows='';for(let i=1;i<=12;i++){const mm=String(i).padStart(2,'0'),ls=yl.filter(x=>x.date.slice(5,7)===mm),a=sum(ls,'income'),b=sum(ls,'expense'),c=sum(ls,'investment');rows+=`<div class="tx"><div class="row"><b>${new Date(Number(year),i-1,1).toLocaleDateString('pl-PL',{month:'long'})}</b><b>${money(a-b)}</b></div><small>Przychody ${money(a)} · Wydatki ${money(b)} · Inwestycje ${money(c)}</small></div>`}
+ $('yearSummary').innerHTML=`<div class="stats" style="margin:12px 0"><div class="stat"><span>Przychody roku</span><strong class="green">${money(sum(yl,'income'))}</strong></div><div class="stat"><span>Wydatki roku</span><strong class="red">${money(sum(yl,'expense'))}</strong></div><div class="stat"><span>Inwestycje roku</span><strong class="gold">${money(sum(yl,'investment'))}</strong></div><div class="stat"><span>Bilans roku</span><strong>${money(sum(yl,'income')-sum(yl,'expense'))}</strong></div></div>${rows}`;
+}
+['dashMonth','historyMonth','search','filter','reportYear'].forEach(id=>$(id).addEventListener('input',render));
+function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('exportJson').onclick=()=>download('capital-pro-kopia.json',JSON.stringify(data,null,2),'application/json');
+$('exportCsv').onclick=()=>{const cols=['date','kind','description','category','amount','account','note'];const csv=[cols.join(';'),...data.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(';'))].join('\n');download('capital-pro-transakcje.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x)||!x.every(t=>t.amount>0&&t.date&&t.kind))throw Error();if(confirm('Zastąpić bieżące wpisy danymi z kopii?')){data=x;save();alert('Kopia została przywrócona.')}}catch{alert('Nieprawidłowy plik kopii.')}e.target.value=''};
+$('clearData').onclick=()=>{if(confirm('Czy na pewno usunąć wszystkie zapisane transakcje? Tej operacji nie można cofnąć.')){data=[];save()}};
+load();setKind('expense');render();
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
